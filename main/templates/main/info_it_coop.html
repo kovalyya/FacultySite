@@ -1,0 +1,19 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    
+    <div class="info-layout-container">
+        
+        <div class="layout-visual">
+            <img src="{% static 'img/quality_image.jpeg' %}" alt="Фото">
+        </div>
+        
+        <div class="layout-content">
+            <h1>Тісна співпраця з IT індустрією</h1>
+            <p>Всі роки існування факультет тісно співпрацював з ІТ партнерами. Серед найбільших: InfoPulse, NetCracker, GlobalLogic, Epam, Astarta (можна не перераховувати, а вставити посилання на партнерів). Фахівці з ІТ запрошуються до викладання спеціалізованих курсів, проводять відкриті лекції та тренінги, активно беруть участь в хакатонах. </p>
+        </div>
+    </div>
+{% endblock %}

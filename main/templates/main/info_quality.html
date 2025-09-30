@@ -1,0 +1,20 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    
+    <div class="info-layout-container">
+        
+        <div class="layout-visual">
+            <img src="{% static 'img/quality_image.jpeg' %}" alt="Фото">
+        </div>
+        
+        <div class="layout-content">
+            <h1>Якість навчання</h1>
+            <p>Якість навчання на факультеті неодноразово підтверджена різноманітними конкурсами та опитуваннями. Бакалаврські програми факультету є одними з найкращих в Україні, а можливо і в Європі.</p>
+            <p>Випускники факультету працюють в провідних фірмах світу, таких як Google, Microsoft, Amazon, Netflix і підтверджують, що освіта, отримана в НаУКМА, дозволила їм конкурувати з випускниками Stanford, Harvard на рівних.</p>
+        </div>
+    </div>
+{% endblock %}

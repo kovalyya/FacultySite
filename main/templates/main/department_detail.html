@@ -1,0 +1,19 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ department.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ department.name }}</h1>
+    <p><strong>Завідувач:</strong> {{ department.head }}</p>
+
+    <h2>Викладачі</h2>
+    {% if department.lecturers.all %}
+        <ul>
+            {% for lecturer in department.lecturers.all %}
+                <li>{{ lecturer.name }} - {{ lecturer.position }} ({{ lecturer.degree }})</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Наразі немає викладачів, закріплених за цією кафедрою.</p>
+    {% endif %}
+{% endblock %}

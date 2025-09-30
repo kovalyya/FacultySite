@@ -1,0 +1,23 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Список кафедр{% endblock %}
+
+{% block content %}
+    <h1>Список кафедр</h1>
+    {% for department in departments %}
+        <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px;">
+            <h2><a href="{% url 'department_detail' pk=department.pk %}">{{ department.name }}</a></h2>
+            <p><strong>Завідувач кафедри:</strong> {{ department.head }}</p>
+            <p><strong>Випускові спеціальності:</strong></p>
+            <ul>
+                {% for program in department.programs.all %}
+                    <li><a href="{% url 'program_detail' pk=program.pk %}">{{ program.name }}</a></li>
+                {% empty %}
+                    <li>Немає спеціальностей.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% empty %}
+        <p>Немає кафедр для відображення.</p>
+    {% endfor %}
+{% endblock %}

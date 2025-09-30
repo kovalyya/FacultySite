@@ -1,0 +1,261 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Факультет{% endblock %}</title>
+
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0 40px;}
+        .top-bar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            margin-bottom: 20px;
+        }
+
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-left img {
+            max-height: 80px;
+            width: auto;
+        }
+
+        .faculty-title h2 {
+            font-size: 1.1em;
+            color: #004d99;
+            margin: 0;
+        }
+        .faculty-title p {
+            font-size: 0.9em;
+            color: #555;
+            margin: 0;
+        }
+
+
+        .header-nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+
+        .header-nav a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            transition: color 0.3s;
+            padding: 5px 5px;
+        }
+        .header-nav a:hover {
+            color: #004d99;
+        }
+
+
+
+        .button-link {
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid #004d99;
+            border-radius: 5px;
+            color: #004d99 !important;
+            background-color: transparent;
+            display: block;
+        }
+
+        .button-link:hover {
+            color: white !important;
+            background-color: #004d99;
+            cursor: pointer;
+        }
+
+        .hero-section {
+            position: relative; /* КЛЮЧ 1: Дочірні елементи позиціонуються відносно нього */
+            width: 100%;
+            min-height: 400px; /* Задає висоту секції */
+            margin-bottom: 40px;
+
+            /* Вирівнювання тексту по центру hero-section */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        /* 2. ЗОБРАЖЕННЯ: hero-image */
+        .hero-section .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Розтягує зображення на весь блок */
+            z-index: 1; /* Зображення на нижньому шарі */
+            filter: brightness(60%); /* Робить зображення темнішим для контрасту */
+        }
+
+
+        .hero-section .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            max-width: 800px;
+        }
+
+        .hero-section .hero-content h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-section .hero-content p {
+            font-size: 1em;
+            color: azure;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+
+    /* 1. КОНТЕЙНЕР КАРТОК (CSS Grid) */
+        .info-cards-container {
+            display: grid;
+            /* Створюємо дві колонки однакової ширини */
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px; /* Простір між картками */
+            margin: 40px 0;
+            padding: 0 40px; /* Додамо внутрішній відступ, якщо body має margin: 0 */
+        }
+
+        /* 2. СТИЛІ КАРТКИ */
+        .info-card {
+            text-decoration: none; /* Прибираємо підкреслення посилання */
+            display: block;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: white;
+        }
+
+        /* ЕФЕКТ ПРИ НАВЕДЕННІ */
+        .info-card:hover {
+            transform: translateY(-5px); /* Піднімаємо картку */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 3. ЗОБРАЖЕННЯ КАРТКИ */
+        .info-card img {
+            width: 100%;
+            height: 250px; /* Фіксована висота для зображень, щоб вони були рівними */
+            object-fit: cover; /* Обрізаємо, але зберігаємо пропорції, щоб заповнити блок */
+            display: block;
+        }
+
+        /* 4. ЗАГОЛОВОК КАРТКИ */
+        .card-title {
+            padding: 15px 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            min-height: 50px; /* Забезпечує, що заголовок має достатньо місця */
+        }
+
+        /* АДАПТИВНІСТЬ: На маленьких екранах картки розташовуються в один стовпець */
+        @media (max-width: 768px) {
+            .info-cards-container {
+                grid-template-columns: 1fr; /* Одна колонка */
+            }
+        }
+        /* main/templates/main/base.html, всередині тегу <style> */
+
+        /* СТИЛІ ДЛЯ ДЕТАЛЬНИХ СТОРІНОК (50/50 LAYOUT) */
+        .info-layout-container {
+            display: flex; /* Вмикаємо Flexbox */
+            gap: 40px; /* Простір між зображенням та текстом */
+            align-items: flex-start; /* Вирівнює вміст з початку, але зберігає вертикальне вирівнювання */
+            margin-top: 30px;
+        }
+
+        .layout-visual {
+            /* Робимо, щоб візуальний блок займав половину ширини */
+            flex: 1 1 50%;
+            max-width: 50%;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .layout-visual img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .layout-content {
+            /* Робимо, щоб текстовий блок також займав половину ширини */
+            flex: 1 1 50%;
+            padding-top: 50px; /* Додаємо відступ зверху, щоб вирівняти текст з серединою зображення */
+        }
+
+        .layout-content h2 {
+            font-size: 2.2em;
+            font-weight: 300; /* Робимо заголовок легшим, як на зразку */
+            margin-top: 0;
+            color: #333;
+        }
+        .layout-content p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* АДАПТИВНІСТЬ: На маленьких екранах елементи стають у стовпець */
+        @media (max-width: 992px) {
+            .info-layout-container {
+                flex-direction: column; /* Елементи стають один під одним */
+                gap: 20px;
+            }
+            .layout-visual, .layout-content {
+                max-width: 100%;
+                padding-top: 0; /* Прибираємо відступ зверху в стовпці */
+            }
+        }
+    </style>
+</head>
+
+<body>
+   <div class="top-bar-container">
+        <div class="header-left">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'img/Gerb_dark-blue_EN (1).png' %}" alt="Логотип Факультету">
+            </a>
+            <div class="faculty-title">
+                <h2>Факультет Інформатики</h2>
+                <p>Києво-Могилянська Академія</p>
+            </div>
+        </div>
+
+        <nav class="header-nav">
+            <a href="{% url 'home' %}">Головна</a>
+            <a href="{% url 'programs_list' %}">Спеціальності</a>
+            <a href="{% url 'departments_list' %}">Кафедри</a>
+            <a href="{% url 'contacts' %}" class="button-link">Контакти</a>
+        </nav>
+    </div>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

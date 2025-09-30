@@ -1,0 +1,31 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Головна - Факультет{% endblock %}
+
+{% block content %}
+    <div class="hero-section">
+        <img src="{% static 'img/cattttts.jpg' %}" alt="Головне фото факультету" class="hero-image">
+
+        <div class="hero-content">
+            <h1>Ласкаво просимо на факультет Інформатики</h1>
+            <p>Fi Fi Fi</p>
+        </div>
+    </div>
+
+    <div class="info-cards-container">
+        <a href="{% url 'info_quality' %}" class="info-card">
+            <img src="{% static 'img/quality_image.jpeg' %}" alt="Якість навчання">
+            <div class="card-title">Якість навчання</div>
+        </a>
+
+        <a href="{% url 'info_it_coop' %}" class="info-card">
+            <img src="{% static 'img/it_coop_image.jpeg' %}" alt="Тісна співпраця з IT індустрією">
+            <div class="card-title">Тісна співпраця з IT індустрією</div>
+        </a>
+
+        </div>
+
+    {% endblock %}
+
+

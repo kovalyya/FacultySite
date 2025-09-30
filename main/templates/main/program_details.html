@@ -1,0 +1,18 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ program.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ program.name }} ({{ program.code }})</h1>
+    <p><strong>Випускова кафедра:</strong> <a href="{% url 'department_detail' pk=program.department.pk %}">{{ program.department.name }}</a></p>
+
+    <h2>Повний опис</h2>
+    <p>{{ program.description }}</p>
+
+    <h2>Координатор набору</h2>
+    <p><strong>Ім'я:</strong> {{ program.coordinator_name }}</p>
+    <p><strong>Контакт:</strong> {{ program.coordinator_contact }}</p>
+
+    <h2>Вивчаємі дисципліни</h2>
+    <p>{{ program.disciplines }}</p>
+{% endblock %}
